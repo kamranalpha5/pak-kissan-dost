@@ -1,8 +1,12 @@
-"""Patch lims-kisaan-dost.html for the APK build (v1.1):
+"""Patch lims-kisaan-dost.html for the APK build (v1.1 - v1.3):
 1. Bottom nav: safe-area padding so Android gesture bar never covers it.
 2. Body: bottom padding grows with the safe-area inset.
 3. Header: proper SVG wheat logo (same mark as the app icon).
 4. Back button: go Home first, exit only from Home (Capacitor App plugin).
+5. Mera Khet: auto-locate current location on every visit (v1.2).
+6. Land marking: visible pins without image files (v1.3) — Leaflet's default marker PNGs 404 in the APK/share page, so taps looked dead.
+7. Bemari checker: ticked symptom highlights + selected-count (v1.3).
+8. Footer credit: "Powered by Kamran Automation" + rights line (v1.3).
 Fails loudly if any anchor is missing so a bad patch never ships silently.
 """
 import re
@@ -77,5 +81,33 @@ rep('      if(id==="home"){ renderHome(); }\n    }\n\n    /* ---------- weather 
 rep('      if(id==="khet" && map){ setTimeout(function(){ map.invalidateSize(); }, 200); }',
     '      if(id==="khet" && map){ setTimeout(function(){ map.invalidateSize(); }, 200); setTimeout(function(){ var b=$("locateBtn"); if(b) b.click(); }, 500); }',
     "auto-locate on khet")
+
+# 6. land marking: visible pins without image files (v1.3)
+rep('        markers.push(L.marker(e.latlng).addTo(map));',
+        '        markers.push(L.circleMarker(e.latlng, {radius:9, color:"#D32F2F", weight:3, fillColor:"#FF5722", fillOpacity:.9}).addTo(map));',
+        "land-marking pins")
+
+# 7a. bemari: highlight a ticked symptom (v1.3)
+rep('      .sym input{width:22px;height:22px;min-height:0;vertical-align:middle;margin-left:8px;accent-color:var(--green-700)}',
+        '      .sym input{width:22px;height:22px;min-height:0;vertical-align:middle;margin-left:8px;accent-color:var(--green-700)}\n      .sym.on{background:#E8F5E9;border-color:#2E7D32}',
+        "bemari selected css")
+
+# 7b. bemari: selected-symptom counter (v1.3)
+rep('          <div id="bmSyms"></div>',
+        '          <div id="bmSyms"></div>\n          <p id="bmCount" style="font-weight:700;color:var(--green-900);margin:6px 0 0"></p>',
+        "bemari counter")
+
+# 7c. bemari: toggle highlight + counter on tick (v1.3)
+rep('    bmSel.onchange = renderSyms; renderSyms();',
+        '    bmSel.onchange = renderSyms; renderSyms();\n'
+        '    $("bmSyms").addEventListener("change", function(e){ var l = e.target.closest ? e.target.closest("label") : null; if(l) l.classList.toggle("on", e.target.checked); var n = document.querySelectorAll("#bmSyms input:checked").length; var c = $("bmCount"); if(c) c.textContent = n ? "منتخب علامات: " + n : ""; });',
+        "bemari tick highlight")
+
+# 8. footer credit (v1.3)
+rep('      </footer>',
+        '        <p><b>Powered by Kamran Automation</b></p>\n        <p>All rights reserved to Kamran Automation</p>\n      </footer>',
+        "footer credit")
+
 open(P, "w", encoding="utf-8").write(s)
-print("OK, all patches applied")
+
+    print("OK, all patches applied")
