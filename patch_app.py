@@ -110,4 +110,4 @@ rep('      </footer>',
 
 open(P, "w", encoding="utf-8").write(s)
 
-    print("OK, all patches applied")
+print("OK, all patches applied")
