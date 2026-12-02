@@ -73,5 +73,9 @@ rep('      if(id==="home"){ renderHome(); }\n    }\n\n    /* ---------- weather 
     '    /* ---------- weather (Open-Meteo, live) ---------- */',
     "back button")
 
+# 5. auto-locate when opening Mera Khet (v1.2)
+rep('      if(id==="khet" && map){ setTimeout(function(){ map.invalidateSize(); }, 200); }',
+    '      if(id==="khet" && map){ setTimeout(function(){ map.invalidateSize(); }, 200); setTimeout(function(){ var b=$("locateBtn"); if(b) b.click(); }, 500); }',
+    "auto-locate on khet")
 open(P, "w", encoding="utf-8").write(s)
 print("OK, all patches applied")
