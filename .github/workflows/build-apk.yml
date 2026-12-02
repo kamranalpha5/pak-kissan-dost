@@ -56,5 +56,5 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          cp android/app/build/outputs/apk/debug/app-debug.apk Pak-Kissan-Dost-v1.1.apk
-          gh release create v1.1 --title "Pak Kissan Dost v1.1" --notes "Pak Kissan Dost Android app (APK). Phone par install karein." Pak-Kissan-Dost-v1.1.apk || gh release upload v1.1 Pak-Kissan-Dost-v1.1.apk --clobber
+          cp android/app/build/outputs/apk/debug/app-debug.apk Pak-Kissan-Dost-v1.2.apk
+          gh release create v1.2 --title "Pak Kissan Dost v1.2" --notes "Pak Kissan Dost v1.2: Mera Khet kholte hi aap ki current location." Pak-Kissan-Dost-v1.2.apk || gh release upload v1.2 Pak-Kissan-Dost-v1.2.apk --clobber
